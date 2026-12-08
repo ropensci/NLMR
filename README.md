@@ -384,7 +384,7 @@ Gaucherel (2008), Method 1
 
 Example outputs for the algorithms implemented in `NLMR`.
 
-![](vignettes/README-algorithm-gallery-1.png)<!-- -->
+![](man/figures/README-algorithm-gallery-1.png)<!-- -->
 
 ## Meta
 

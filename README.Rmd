@@ -8,7 +8,7 @@ always_allow_html: true
 knitr::opts_chunk$set(
   collapse = TRUE,
   comment = "#>",
-  fig.path = "vignettes/README-"
+  fig.path = "man/figures/README-"
 )
 ```
 
