@@ -22,40 +22,43 @@ Number of columns forming the raster.}
 Number of rows forming the raster.}
 
 \item{resolution}{[\code{numerical(1)}]\cr
-Resolution of the raster.}
+Resolution of the raster in metres.}
 
 \item{fract_dim}{[\code{numerical(1)}]\cr
-The fractal dimension of the process (0,2)}
+Smoothness parameter in (0, 2].}
 
 \item{user_seed}{[\code{numerical(1)}]\cr
-Set random seed for the simulation}
+Set random seed for the simulation.}
 
-\item{rescale}{[\code{numeric(1)}]\cr
-If \code{TRUE} (default), the values are rescaled between 0-1.}
+\item{rescale}{[\code{logical(1)}]\cr
+If \code{TRUE} (default), the values are rescaled between 0 and 1.}
 
-\item{...}{Unused}
+\item{...}{Additional arguments are ignored.}
 }
 \value{
-character(1) Temporary maintenance message.
+A \code{SpatRaster}.
 }
 \description{
 Creates a two-dimensional fractional Brownian motion neutral landscape model.
 }
 \details{
 Neutral landscapes are generated using fractional Brownian motion,
- an extension of Brownian motion in which the amount of correlation between
-  steps is controlled by \code{frac_dim}. A high value of \code{frac_dim} produces a
-   relatively smooth, correlated surface while a low value produces a rough, uncorrelated one.
+an extension of Brownian motion in which the amount of correlation between
+steps is controlled by \code{fract_dim}.
+A high value of \code{fract_dim} produces a smooth surface, while a low
+value produces a rough one.
+At \code{fract_dim = 2}, the surface is a plane with random slopes.
+When \code{rescale = FALSE}, the upper-left cell is zero and the variance
+of the difference between two cells at distance \eqn{d} (in cells) is
+\eqn{2 d^\alpha}, where \eqn{\alpha} is \code{fract_dim}.
 }
 \examples{
-# simulate fractional brownian motion
+# simulate fractional Brownian motion
 fbm_raster <- nlm_fbm(ncol = 20, nrow = 30, fract_dim = 0.8)
 
 \dontrun{
-
 # visualize the NLM
-raster::plot(fbm_raster)
-
+terra::plot(fbm_raster)
 }
 
 }
@@ -63,7 +66,7 @@ raster::plot(fbm_raster)
 Travis, J.M.J. & Dytham, C. (2004). A method for simulating patterns of
 habitat availability at static and dynamic range margins. \emph{Oikos} , 104, 410–416.
 
-Martin Schlather, Alexander Malinowski, Peter J. Menck, Marco Oesting,
-Kirstin Strokorb (2015). nlm_fBm. \emph{Journal of Statistical
-Software}, 63(8), 1-25. URL http://www.jstatsoft.org/v63/i08/.
+Stein, M. L. (2002). Fast and exact simulation of fractional Brownian
+surfaces. \emph{Journal of Computational and Graphical Statistics}, 11(3),
+587–599. \doi{10.1198/106186002466}.
 }
