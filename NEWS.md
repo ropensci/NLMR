@@ -1,4 +1,4 @@
-## Development version
+## NLMR 1.6.0
 
 - `nlm_gaussianfield()` is available again and returns a `SpatRaster`.
   The new sampler replaces `RandomFields` and uses the original exponential model for spatial autocorrelation.
