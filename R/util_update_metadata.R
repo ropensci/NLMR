@@ -14,7 +14,7 @@ util_update_metadata <- function(x) {
   }
 
   names(x) <- rep("layer", terra::nlyr(x))
-  terra::crs(x) <- ""
+  terra::crs(x) <- "local"
 
   x
 }

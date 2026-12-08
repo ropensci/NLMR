@@ -14,7 +14,7 @@ Number of columns forming the raster.}
 Number of rows forming the raster.}
 
 \item{resolution}{[\code{numerical(1)}]\cr
-Resolution of the raster.}
+Resolution of the raster in metres.}
 
 \item{origin}{[\code{numerical(4)}]\cr
 Rectangular origin as 1-based cell indices:

@@ -25,7 +25,7 @@ Number of columns forming the raster.}
 Number of rows forming the raster.}
 
 \item{resolution}{[\code{numerical(1)}]\cr
-Resolution of the raster.}
+Resolution of the raster in metres.}
 
 \item{p_neigh}{[\code{numerical(1)}]\cr
 Probability of a cell will turning into a value if there is any neighbor with the same or a

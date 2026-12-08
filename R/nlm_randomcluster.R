@@ -7,7 +7,7 @@
 #' @param nrow  [\code{integer(1)}]\cr
 #' Number of rows forming the raster.
 #' @param resolution  [\code{numerical(1)}]\cr
-#' Resolution of the raster.
+#' Resolution of the raster in metres.
 #' @param neighbourhood [\code{numerical(1)}]\cr
 #' Clusters are defined using a set of neighbourhood structures,
 #'  4 (Rook's or von Neumann neighbourhood) (default), 8 (Queen's or Moore neighbourhood).

@@ -12,7 +12,7 @@
 #' @param nrow  [\code{numerical(1)}]\cr
 #' Number of rows forming the raster.
 #' @param resolution  [\code{numerical(1)}]\cr
-#' Resolution of the raster.
+#' Resolution of the raster in metres.
 #' @param origin  [\code{numerical(4)}]\cr
 #' Rectangular origin as 1-based cell indices:
 #' \code{c(first_column, last_column, first_row, last_row)}.

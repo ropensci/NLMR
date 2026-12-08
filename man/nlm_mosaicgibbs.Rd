@@ -23,7 +23,7 @@ Number of columns forming the raster.}
 Number of rows forming the raster.}
 
 \item{resolution}{[\code{numerical(1)}]\cr
-Resolution of the raster.}
+Resolution of the raster in metres.}
 
 \item{germs}{[\code{numerical(1)}]\cr
 Intensity parameter (non-negative integer).}

@@ -4,7 +4,7 @@
 #'
 #' @param ncol [\code{numerical(1)}]\cr Number of columns forming the raster.
 #' @param nrow  [\code{numerical(1)}]\cr Number of rows forming the raster.
-#' @param resolution  [\code{numerical(1)}]\cr Resolution of the raster.
+#' @param resolution  [\code{numerical(1)}]\cr Resolution of the raster in metres.
 #' @param minl [\code{numerical(1)}]\cr The minimum possible width and height for each random rectangular cluster.
 #' @param maxl [\code{numerical(1)}]\cr The maximum possible width and height for each random rectangular cluster.
 #' @param user_seed [\code{numerical(1)}]\cr Set random seed for the simulation.

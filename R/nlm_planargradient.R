@@ -7,7 +7,7 @@
 #' @param nrow  [\code{numerical(1)}]\cr
 #' Number of rows forming the raster.
 #' @param resolution  [\code{numerical(1)}]\cr
-#' Resolution of the raster.
+#' Resolution of the raster in metres.
 #' @param direction [\code{numerical(1)}]\cr
 #' Direction of the gradient in degrees, if unspecified the direction is randomly
 #' determined.

@@ -21,7 +21,7 @@ Number of columns forming the raster.}
 Number of rows forming the raster.}
 
 \item{resolution}{[\code{numerical(1)}]\cr
-Resolution of the raster.}
+Resolution of the raster in metres.}
 
 \item{direction}{[\code{numerical(1)}]\cr
 Direction of the gradient in degrees, if unspecified the direction is randomly

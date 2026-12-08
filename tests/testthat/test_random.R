@@ -1,10 +1,11 @@
 # nolint start
 context("nlm_random")
 
-test_that("nlm_random inherits from `SpatRaster`", {
+test_that("nlm_random returns a SpatRaster with a local CRS", {
   example_nlm_random <- nlm_random(ncol = 5, nrow = 3,
                                    user_seed = 12112026)
   expect_that(example_nlm_random, is_a("SpatRaster"))
+  expect_identical(terra::crs(example_nlm_random), terra::crs(terra::rast(crs = "local")))
 })
 
 test_that("nlm_random produces the correct number of columns", {

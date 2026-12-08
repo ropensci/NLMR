@@ -81,7 +81,7 @@ NLMR::catalog_nlm() |>
 
 Example outputs for the algorithms implemented in `NLMR`.
 
-```{r algorithm-gallery, echo=FALSE, message=FALSE, warning=FALSE, fig.width=7, fig.height=12}
+```{r algorithm-gallery, echo=FALSE, message=FALSE, warning=FALSE, fig.width=7, fig.height=10}
 library(NLMR)
 library(terra)
 

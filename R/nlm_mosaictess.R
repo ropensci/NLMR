@@ -12,7 +12,7 @@
 #' @param nrow  [\code{numerical(1)}]\cr
 #' Number of rows forming the raster.
 #' @param resolution  [\code{numerical(1)}]\cr
-#' Resolution of the raster.
+#' Resolution of the raster in metres.
 #' @param germs [\code{numerical(1)}]\cr
 #' Intensity parameter (non-negative integer).
 #' @param user_seed [\code{numerical(1)}]\cr

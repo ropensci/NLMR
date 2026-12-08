@@ -3,6 +3,7 @@
 - `nlm_gaussianfield()` is available again and returns a `SpatRaster`.
   The new sampler replaces `RandomFields` and uses the original exponential model for spatial autocorrelation.
   The same seed can produce a different landscape than it did in earlier versions that used `RandomFields`.
+- Simulated landscapes now use a local Cartesian coordinate system with resolution measured in metres.
 
 <!-- - Update `nlm_fbm()` to use a new post-`RandomFields` approximation for fractional Brownian landscapes.
   The current implementation generates an isotropic frequency-based surface for `fract_dim < 2`, then recentres and rescales it based on one-cell differences, while the endpoint `fract_dim = 2` is treated as the smooth linear limit. -->

@@ -24,7 +24,7 @@ Number of columns forming the raster.}
 Number of rows forming the raster.}
 
 \item{resolution}{[\code{numerical(1)}]\cr
-Resolution of the raster.}
+Resolution of the raster in metres.}
 
 \item{roughness}{[\code{numerical(1)}]\cr
 Controls the level of spatial autocorrelation (!= Hurst exponent)}

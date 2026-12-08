@@ -24,7 +24,7 @@ Number of columns forming the raster.}
 Number of rows forming the raster.}
 
 \item{resolution}{[\code{numerical(1)}]\cr
-Resolution of the raster.}
+Resolution of the raster in metres.}
 
 \item{autocorr_range}{[\code{numerical(1)}]\cr
 Scale (in raster cells) of spatial autocorrelation.}

@@ -13,7 +13,7 @@
 #' @param nrow  [\code{numerical(1)}]\cr
 #' Number of rows forming the raster.
 #' @param resolution  [\code{numerical(1)}]\cr
-#' Resolution of the raster.
+#' Resolution of the raster in metres.
 #' @param user_seed [\code{numerical(1)}]\cr
 #' Set random seed for the simulation.
 #' @param rescale [\code{logical(1)}]\cr

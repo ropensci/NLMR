@@ -19,7 +19,7 @@ nlm_randomrectangularcluster(
 
 \item{nrow}{[\code{numerical(1)}]\cr Number of rows forming the raster.}
 
-\item{resolution}{[\code{numerical(1)}]\cr Resolution of the raster.}
+\item{resolution}{[\code{numerical(1)}]\cr Resolution of the raster in metres.}
 
 \item{minl}{[\code{numerical(1)}]\cr The minimum possible width and height for each random rectangular cluster.}
 

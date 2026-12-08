@@ -20,7 +20,7 @@
 #' @param nrow  [\code{numerical(1)}]\cr
 #' Number of rows forming the raster.
 #' @param resolution [\code{numerical(1)}]\cr
-#' Resolution of the raster.
+#' Resolution of the raster in metres.
 #' @param p_neigh [\code{numerical(1)}]\cr
 #' Probability of a cell will turning into a value if there is any neighbor with the same or a
 #'  higher value. Must be greater than zero and at most one.

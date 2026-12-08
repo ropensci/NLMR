@@ -25,7 +25,7 @@
 #' Vector with percentage/s to fill with wheys, which fill matrix in an
 #' additional step with habitat.
 #' @param resolution [\code{numerical(1)}]\cr
-#' Resolution of the resulting raster.
+#' Resolution of the resulting raster in metres.
 #' @param user_seed [\code{numerical(1)}]\cr
 #' Set random seed for the simulation.
 #'

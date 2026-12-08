@@ -7,7 +7,7 @@
 #' @param nrow  [\code{numerical(1)}]\cr
 #' Number of rows forming the raster.
 #' @param resolution  [\code{numerical(1)}]\cr
-#' Resolution of the raster.
+#' Resolution of the raster in metres.
 #' @param n [\code{numerical(1)}]\cr
 #' Number of steps over which the mosaic random field algorithm is run
 #' @param mosaic_mean [\code{numerical(1)}]\cr

@@ -25,7 +25,7 @@ Number of columns forming the raster.}
 Number of rows forming the raster.}
 
 \item{resolution}{[\code{numerical(1)}]\cr
-Resolution of the raster.}
+Resolution of the raster in metres.}
 
 \item{n}{[\code{numerical(1)}]\cr
 Number of steps over which the mosaic random field algorithm is run}
