@@ -1,7 +1,7 @@
 #' nlm_gaussianfield
 #'
-#' @description Simulates a spatially correlated random fields (Gaussian random
-#' fields) neutral landscape model.
+#' @description Simulates a spatially correlated random field (Gaussian random
+#' field) as a neutral landscape model.
 #'
 #' @param ncol [\code{numerical(1)}]\cr
 #'  Number of columns forming the raster.
@@ -10,26 +10,27 @@
 #' @param resolution  [\code{numerical(1)}]\cr
 #' Resolution of the raster.
 #' @param autocorr_range [\code{numerical(1)}]\cr
-#'  Maximum range (raster units) of spatial autocorrelation.
+#'  Scale (in raster cells) of spatial autocorrelation.
 #' @param mag_var [\code{numerical(1)}]\cr
 #'  Magnitude of variation over the entire landscape.
+#'  This is the variance of the spatially correlated field.
 #' @param nug [\code{numerical(1)}]\cr
-#'  Magnitude of variation in the scale of \code{autocorr_range},
-#'  smaller values lead to more homogeneous landscapes.
+#'  Magnitude of fine-scale variation (independent cell-level variance).
+#'  Smaller values lead to more homogeneous landscapes.
 #' @param mean [\code{numerical(1)}]\cr
 #'  Mean value over the field.
 #' @param user_seed [\code{numerical(1)}]\cr
-#'  Set random seed for the simulation
-#' @param rescale [\code{numeric(1)}]\cr
-#'  If \code{TRUE} (default), the values are rescaled between 0-1.
+#'  Set random seed for the simulation.
+#' @param rescale [\code{logical(1)}]\cr
+#'  If \code{TRUE} (default), the values are rescaled between 0 and 1.
 #'
-#' @return character(1) Temporary maintenance message.
+#' @return A \code{SpatRaster}.
 #'
 #' @details
 #' Gaussian random fields are a collection of random numbers on a spatially
 #' discrete set of coordinates (landscape raster). Natural sciences often apply
-#' them with spatial autocorrelation, meaning that objects which distant are more
-#' distinct from one another than they are to closer objects.
+#' them with spatial autocorrelation, meaning that distant cells tend to be
+#' more distinct from one another than closer cells.
 #'
 #' @references
 #' Kéry & Royle (2016) \emph{Applied Hierarchical Modeling in Ecology}
@@ -44,7 +45,7 @@
 #'
 #' \dontrun{
 #' # visualize the NLM
-#' raster::plot(gaussian_field)
+#' terra::plot(gaussian_field)
 #' }
 #'
 #' @aliases nlm_gaussianfield
@@ -52,172 +53,126 @@
 #'
 #' @export
 #'
-nlm_gaussianfield <- function(ncol,
-                              nrow,
-                              resolution = 1,
-                              autocorr_range = 10,
-                              mag_var = 5,
-                              nug = 0.2,
-                              mean = 0.5,
-                              user_seed = NULL,
-                              rescale = TRUE) {
-  # Previous post-RandomFields implementation kept for reference:
-  #
-  # # Check function arguments ----
-  # checkmate::assert_count(ncol, positive = TRUE)
-  # checkmate::assert_count(nrow, positive = TRUE)
-  # checkmate::assert_numeric(resolution, lower = 0)
-  # checkmate::assert_count(autocorr_range, positive = TRUE)
-  # checkmate::assert_numeric(mag_var, lower = 0)
-  # checkmate::assert_numeric(nug, lower = 0)
-  # checkmate::assert_numeric(mean)
-  # checkmate::assert_logical(rescale)
-  #
-  # simu <- simulate_gaussian_field(
-  #   nrow = nrow,
-  #   ncol = ncol,
-  #   autocorr_range = autocorr_range,
-  #   mag_var = mag_var,
-  #   nug = nug,
-  #   mean = mean,
-  #   seed = user_seed
-  # )
-  #
-  # # coerce to raster
-  # pred_raster <- raster::raster(simu)
-  #
-  # # specify resolution ----
-  # raster::extent(pred_raster) <- c(0,
-  #                                  ncol(pred_raster) * resolution,
-  #                                  0,
-  #                                  nrow(pred_raster) * resolution)
-  #
-  # # Rescale values to 0-1 ----
-  # if (rescale == TRUE) {
-  #   pred_raster <- util_rescale(pred_raster)
-  # }
-  #
-  # return(pred_raster)
+nlm_gaussianfield <- function(
+  ncol,
+  nrow,
+  resolution = 1,
+  autocorr_range = 10,
+  mag_var = 5,
+  nug = 0.2,
+  mean = 0.5,
+  user_seed = NULL,
+  rescale = TRUE
+) {
+  checkmate::assert_count(ncol, positive = TRUE)
+  checkmate::assert_count(nrow, positive = TRUE)
+  checkmate::assert_number(resolution, lower = 0, finite = TRUE)
+  checkmate::assert_number(autocorr_range, lower = 0, finite = TRUE)
+  checkmate::assert_true(autocorr_range > 0)
+  checkmate::assert_number(mag_var, lower = 0, finite = TRUE)
+  checkmate::assert_number(nug, lower = 0, finite = TRUE)
+  checkmate::assert_number(mean, finite = TRUE)
+  checkmate::assert_integerish(user_seed, len = 1, null.ok = TRUE)
+  checkmate::assert_flag(rescale)
 
-  message("Function nlm_fbm is currently under disabled. We are working on reimplementation of this function.")
-}
-
-simulate_gaussian_field <- function(nrow, ncol,
-                                    autocorr_range,
-                                    mag_var,
-                                    nug,
-                                    mean = 0,
-                                    seed = NULL) {
-
-  if (!is.null(seed)) set.seed(seed)
-
-  z <- simulate_gaussian_field_exp(
-    nrow = nrow,
-    ncol = ncol,
-    autocorr_range = autocorr_range,
-    mag_var = mag_var
-  )
-
-  if (nug > 0) {
-    z <- z + matrix(
-      stats::rnorm(nrow * ncol, sd = sqrt(nug)),
-      nrow = nrow,
-      ncol = ncol
-    )
+  ncol <- round(ncol)
+  nrow <- round(nrow)
+  extent <- c(0, ncol * resolution, 0, nrow * resolution)
+  if (resolution == 0 || any(!is.finite(extent))) {
+    stop("Raster width and height must be positive and finite.", call. = FALSE)
   }
 
-  z + mean
+  if (!is.null(user_seed) && !is.na(user_seed)) {
+    set.seed(round(user_seed))
+  }
+
+  if (mag_var > 0) {
+    field <- sqrt(mag_var) * simulate_gaussian_grid(nrow, ncol, autocorr_range)
+  } else {
+    field <- matrix(0, nrow, ncol)
+  }
+  if (nug > 0) {
+    field <- field + stats::rnorm(length(field), sd = sqrt(nug))
+  }
+
+  if (rescale) {
+    # Min-max scaling is invariant to the mean and preserves small spans.
+    limits <- range(field)
+    span <- limits[2L] - limits[1L]
+    field <- field - limits[1L]
+    if (span > 0) {
+      field <- field / span
+    }
+  } else {
+    field <- field + mean
+  }
+
+  out <- terra::rast(field)
+  terra::ext(out) <- extent
+  util_update_metadata(out)
 }
 
-simulate_gaussian_field_exp <- function(nrow, ncol,
-                                        autocorr_range,
-                                        mag_var) {
-  dx <- seq.int(0L, 2L * nrow - 1L)
-  dx <- pmin(dx, 2L * nrow - dx)
-  dy <- seq.int(0L, 2L * ncol - 1L)
-  dy <- pmin(dy, 2L * ncol - dy)
+simulate_gaussian_grid <- function(nrow, ncol, autocorr_range) {
+  grid_size <- c(nrow, ncol)
+  dimensions <- stats::nextn(ifelse(grid_size == 1L, 1L, 2 * grid_size))
+  initial_long_side <- max(dimensions)
+  cell_count <- prod(grid_size)
+  small_grid <- cell_count <= 1024
+  square_side <- 2048
+  # For small grids, switch to direct sampling when its matrix is smaller.
+  padding_limit <- if (small_grid) cell_count^2 else square_side^2
+  padding_limit <- max(prod(dimensions), padding_limit)
 
-  distance <- sqrt(outer(dx^2, dy^2, "+"))
-  cov_embed <- mag_var * exp(-distance / autocorr_range)
+  while (prod(dimensions) <= padding_limit) {
+    row_lags <- seq_len(dimensions[1L]) - 1
+    col_lags <- seq_len(dimensions[2L]) - 1
+    row_lags <- pmin(row_lags, dimensions[1L] - row_lags)
+    col_lags <- pmin(col_lags, dimensions[2L] - col_lags)
+    distance <- sqrt(outer(row_lags^2, col_lags^2, "+"))
+    eigenvalues <- Re(stats::fft(exp(-distance / autocorr_range)))
+    fft_cells <- length(eigenvalues)
+    tolerance <- 10 * .Machine$double.eps * max(eigenvalues)
 
-  eigenvalues <- Re(stats::fft(cov_embed))
-  # Small negative values can appear numerically in the embedding.
-  eigenvalues[eigenvalues < 0] <- 0
+    if (min(eigenvalues) >= -tolerance) {
+      # Clip round-off before filtering real Gaussian white noise.
+      noise <- matrix(stats::rnorm(fft_cells), dimensions[1L], dimensions[2L])
+      spectrum <- sqrt(pmax(eigenvalues, 0)) * stats::fft(noise)
+      field <- Re(stats::fft(spectrum, inverse = TRUE)) / fft_cells
+      return(field[seq_len(nrow), seq_len(ncol), drop = FALSE])
+    }
 
-  z <- matrix(
-    stats::rnorm(length(eigenvalues)),
-    nrow = nrow(eigenvalues),
-    ncol = ncol(eigenvalues)
-  ) + 1i * matrix(
-    stats::rnorm(length(eigenvalues)),
-    nrow = nrow(eigenvalues),
-    ncol = ncol(eigenvalues)
+    short_side <- 2 * min(dimensions)
+    long_side <- max(dimensions)
+    if (!small_grid && short_side * long_side > padding_limit) {
+      # Use a square when it fits, or fill the budget along the shorter axis.
+      long_side <- max(initial_long_side, square_side)
+      short_sizes <- seq_len(floor(padding_limit / long_side))
+      short_side <- max(short_sizes[stats::nextn(short_sizes) == short_sizes])
+      if (all(sort(dimensions) == c(short_side, long_side))) {
+        break
+      }
+    }
+    dimensions[order(dimensions)] <- c(short_side, long_side)
+  }
+
+  if (small_grid) {
+    return(simulate_gaussian_grid_direct(nrow, ncol, autocorr_range))
+  }
+
+  stop(
+    "Could not construct a positive semidefinite covariance embedding ",
+    "within the padding limit. Try a smaller autocorr_range.",
+    call. = FALSE
   )
-
-  field <- Re(stats::fft(
-    sqrt(eigenvalues) * z,
-    inverse = TRUE
-  )) / sqrt(length(eigenvalues))
-
-  field[seq_len(nrow), seq_len(ncol), drop = FALSE]
 }
 
-# nlm_gaussianfield <- function(ncol,
-#                               nrow,
-#                               resolution = 1,
-#                               autocorr_range = 10,
-#                               mag_var = 5,
-#                               nug = 0.2,
-#                               mean = 0.5,
-#                               user_seed = NULL,
-#                               rescale = TRUE) {
-
-#   hasData()
-
-#   # Check function arguments ----
-#   checkmate::assert_count(ncol, positive = TRUE)
-#   checkmate::assert_count(nrow, positive = TRUE)
-#   checkmate::assert_numeric(resolution, lower = 0)
-#   checkmate::assert_count(autocorr_range, positive = TRUE)
-#   checkmate::assert_numeric(mag_var, lower = 0)
-#   checkmate::assert_numeric(nug, lower = 0)
-#   checkmate::assert_numeric(mean)
-#   checkmate::assert_logical(rescale)
-
-
-#   # specify RandomFields options ----
-#   RandomFields::RFoptions(cPrintlevel = 0)
-#   RandomFields::RFoptions(spConform = FALSE)
-
-#   # set RF seed ----
-#   RandomFields::RFoptions(seed = user_seed)
-
-
-#   # formulate gaussian random model
-#   model <- RandomFields::RMexp(var = mag_var, scale = autocorr_range) +
-#     RandomFields::RMnugget(var = nug) + # nugget
-#     RandomFields::RMtrend(mean = mean) # and mean
-
-#   # simulate
-#   simu <-
-#     RandomFields::RFsimulate(model,
-#                              y = seq(ncol),
-#                              x = seq(nrow),
-#                              grid =  TRUE)
-
-#   # coerce to raster
-#   pred_raster <- raster::raster(simu)
-
-#   # specify resolution ----
-#   raster::extent(pred_raster) <- c(0,
-#                                    ncol(pred_raster) * resolution,
-#                                    0,
-#                                    nrow(pred_raster) * resolution)
-
-#   # Rescale values to 0-1 ----
-#   if (rescale == TRUE) {
-#     pred_raster <- util_rescale(pred_raster)
-#   }
-
-#   return(pred_raster)
-# }
+simulate_gaussian_grid_direct <- function(nrow, ncol, autocorr_range) {
+  cells <- expand.grid(row = seq_len(nrow), column = seq_len(ncol))
+  distance <- as.matrix(stats::dist(cells))
+  covariance <- exp(-distance / autocorr_range)
+  decomposition <- eigen(covariance, symmetric = TRUE)
+  # Clip negative eigenvalues introduced by roundoff.
+  weights <- sqrt(pmax(decomposition$values, 0))
+  noise <- stats::rnorm(length(weights))
+  matrix(decomposition$vectors %*% (weights * noise), nrow, ncol)
+}

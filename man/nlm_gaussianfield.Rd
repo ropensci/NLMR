@@ -27,36 +27,37 @@ Number of rows forming the raster.}
 Resolution of the raster.}
 
 \item{autocorr_range}{[\code{numerical(1)}]\cr
-Maximum range (raster units) of spatial autocorrelation.}
+Scale (in raster cells) of spatial autocorrelation.}
 
 \item{mag_var}{[\code{numerical(1)}]\cr
-Magnitude of variation over the entire landscape.}
+Magnitude of variation over the entire landscape.
+This is the variance of the spatially correlated field.}
 
 \item{nug}{[\code{numerical(1)}]\cr
-Magnitude of variation in the scale of \code{autocorr_range},
-smaller values lead to more homogeneous landscapes.}
+Magnitude of fine-scale variation (independent cell-level variance).
+Smaller values lead to more homogeneous landscapes.}
 
 \item{mean}{[\code{numerical(1)}]\cr
 Mean value over the field.}
 
 \item{user_seed}{[\code{numerical(1)}]\cr
-Set random seed for the simulation}
+Set random seed for the simulation.}
 
-\item{rescale}{[\code{numeric(1)}]\cr
-If \code{TRUE} (default), the values are rescaled between 0-1.}
+\item{rescale}{[\code{logical(1)}]\cr
+If \code{TRUE} (default), the values are rescaled between 0 and 1.}
 }
 \value{
-character(1) Temporary maintenance message.
+A \code{SpatRaster}.
 }
 \description{
-Simulates a spatially correlated random fields (Gaussian random
-fields) neutral landscape model.
+Simulates a spatially correlated random field (Gaussian random
+field) as a neutral landscape model.
 }
 \details{
 Gaussian random fields are a collection of random numbers on a spatially
 discrete set of coordinates (landscape raster). Natural sciences often apply
-them with spatial autocorrelation, meaning that objects which distant are more
-distinct from one another than they are to closer objects.
+them with spatial autocorrelation, meaning that distant cells tend to be
+more distinct from one another than closer cells.
 }
 \examples{
 # simulate random gaussian field
@@ -67,7 +68,7 @@ gaussian_field <- nlm_gaussianfield(ncol = 90, nrow = 90,
 
 \dontrun{
 # visualize the NLM
-raster::plot(gaussian_field)
+terra::plot(gaussian_field)
 }
 
 }
