@@ -50,7 +50,7 @@ randomrectangular_cluster <- nlm_randomrectangularcluster(ncol = 50,
                                                           maxl = 10)
 \dontrun{
 # visualize the NLM
-raster::plot(randomrectangular_cluster)
+terra::plot(randomrectangular_cluster)
 }
 
 }
