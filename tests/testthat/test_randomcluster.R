@@ -2,7 +2,8 @@
 context("nlm_randomcluster")
 
 suppressWarnings(random_cluster  <- nlm_randomcluster(ncol = 40, nrow = 30,
-                                     neighbourhood = 4, p = 0.4))
+                                     neighbourhood = 4, p = 0.4,
+                                     user_seed = 12112026))
 
 test_that("nlm_randomcluster behaves like it should", {
   expect_s4_class(random_cluster, "SpatRaster")
@@ -17,7 +18,6 @@ test_that("nlm_randomcluster produces the right number of columns", {
 })
 
 test_that("nlm_randomcluster reproduces output with user_seed", {
-  skip_if_not_installed("igraph")
   cluster_a <- nlm_randomcluster(ncol = 40, nrow = 30, neighbourhood = 4,
                                  p = 0.4, user_seed = 123)
   cluster_b <- nlm_randomcluster(ncol = 40, nrow = 30, neighbourhood = 4,
