@@ -37,7 +37,10 @@
 #'
 #' @return SpatRaster
 #'
-#' @references  \url{https://en.wikipedia.org/wiki/Diamond-square_algorithm}
+#' @references
+#' \insertRef{PeitgenSaupe1988}{NLMR}
+#'
+#' \insertRef{DiamondSquare}{NLMR}
 #'
 #' @examples
 #'

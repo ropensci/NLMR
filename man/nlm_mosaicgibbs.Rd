@@ -45,13 +45,12 @@ are rescaled between 0-1.}
 SpatRaster
 }
 \description{
-Simulate a neutral landscape model using the Gibbs algorithm introduced in Gaucherel (2008).
+Simulate a Voronoi tessellation from points placed with a
+minimum separation.
 }
 \details{
-\code{nlm_mosaicgibbs} offers the second option of simulating a neutral landscape model
-described in Gaucherel (2008).
-The method works like the tessellation method (\code{nlm_mosaictess}),
-with germs placed by simple sequential inhibition.
+Points are placed by simple sequential inhibition, inspired by the
+second method in \insertCiteOnly{gaucherelNeutralModelsPolygonal2008;textual}{NLMR}.
 }
 \examples{
 # simulate polygonal landscapes
@@ -68,6 +67,5 @@ terra::plot(mosaicgibbs)
 
 }
 \references{
-Gaucherel, C. (2008) Neutral models for polygonal landscapes with linear
-networks. \emph{Ecological Modelling}, 219, 39 - 48.
+\insertRef{gaucherelNeutralModelsPolygonal2008}{NLMR}
 }

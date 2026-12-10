@@ -34,13 +34,9 @@
 #' terra::plot(percolation)
 #' }
 #' @references
-#' 1. Gardner RH, O'Neill R V, Turner MG, Dale VH. 1989. Quantifying
-#' scale-dependent effects of animal movement with simple percolation models.
-#' \emph{ Landscape Ecology} 3:217 - 227.
+#' \insertRef{gardnerQuantifyingScaledependentEffects1989}{NLMR}
 #'
-#' 2. Gustafson, E.J. & Parker, G.R. (1992) Relationships between landcover
-#' proportion and indices of landscape spatial pattern. \emph{Landscape Ecology}
-#' , 7, 101 - 110.
+#' \insertRef{gustafsonRelationshipsLandcoverProportion1992}{NLMR}
 #'
 #' @aliases nlm_percolation
 #' @rdname nlm_percolation

@@ -40,7 +40,7 @@ The random rectangular cluster algorithm starts to fill a raster randomly
 with rectangles defined by \code{minl} and \code{maxl} until the surface
 of the landscape is completely covered.
 This is one type of realisation of a "falling/dead leaves" algorithm,
-for more details see Galerne & Gousseau (2012).
+for more details see \insertCiteOnly{galerneTransparentDeadLeaves2012;textual}{NLMR}.
 }
 \examples{
 # simulate random rectangular cluster
@@ -55,9 +55,7 @@ terra::plot(randomrectangular_cluster)
 
 }
 \references{
-Gustafson, E.J. & Parker, G.R. (1992). Relationships between landcover
-proportion and indices of landscape spatial pattern. \emph{Landscape ecology},
-7, 101–110.
-Galerne B. & Gousseau Y. (2012). The Transparent Dead Leaves Model. Advances in
-Applied Probability, \emph{Applied Probability Trust}, 44, 1–20.
+\insertRef{gustafsonRelationshipsLandcoverProportion1992}{NLMR}
+
+\insertRef{galerneTransparentDeadLeaves2012}{NLMR}
 }

@@ -36,9 +36,7 @@
 #' \code{\link{nlm_planargradient}}
 #'
 #' @references
-#' Travis, J.M.J. & Dytham, C. (2004) A method for simulating patterns of
-#' habitat availability at static and dynamic range margins. \emph{Oikos}, 104,
-#' 410–416.
+#' \insertRef{MethodSimulatingPatterns2004}{NLMR}
 #'
 #' @aliases nlm_edgegradient
 #' @rdname nlm_edgegradient

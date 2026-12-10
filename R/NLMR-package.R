@@ -13,6 +13,7 @@
 #'
 #' @useDynLib NLMR, .registration=TRUE
 #' @importFrom Rcpp sourceCpp
+#' @importFrom Rdpack reprompt
 #' @keywords internal
 # nocov start
 # nolint start

@@ -18,5 +18,6 @@ man-roxygen
 ^\.github$
 ^vignettes/articles$
 ^CRAN-RELEASE$
+^data-raw$
 ^dev$
 figure/

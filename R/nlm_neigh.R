@@ -44,10 +44,7 @@
 #' @return SpatRaster
 #'
 #' @references
-#' Scherer, Cédric, et al. "Merging trait-based and individual-based modelling:
-#' An animal functional type approach to explore the responses of birds to
-#' climatic and land use changes in semi-arid African savannas."
-#' \emph{Ecological Modelling} 326 (2016): 75-89.
+#' \insertRef{schererMergingTraitbasedIndividualbased2016}{NLMR}
 #'
 #' @examples
 #' # simulate neighborhood model

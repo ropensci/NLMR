@@ -20,7 +20,7 @@ output <- tempfile()
 status <- system2(
   rmarkdown::pandoc_exec(),
   c("--from=markdown", "--to=plain", "--citeproc", "--wrap=none",
-    "--bibliography=inst/NLMR.bib", "--metadata=suppress-bibliography:true",
+    "--bibliography=inst/REFERENCES.bib", "--metadata=suppress-bibliography:true",
     # Use Pandoc's bundled citation style.
     paste0("--data-dir=", shQuote(tempdir())),
     "--fail-if-warnings"),

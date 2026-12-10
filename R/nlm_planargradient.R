@@ -34,8 +34,7 @@
 #' \code{\link{nlm_edgegradient}}
 #'
 #' @references
-#' Palmer, M.W. (1992) The coexistence of species in fractal landscapes.
-#' \emph{The American Naturalist}, 139, 375 - 397.
+#' \insertRef{palmerCoexistenceSpeciesFractal1992}{NLMR}
 #'
 #' @aliases nlm_planargradient
 #' @rdname nlm_planargradient

@@ -30,6 +30,9 @@
 #' terra::plot(random)
 #' }
 #'
+#' @references
+#' \insertRef{WithCrist1995}{NLMR}
+#'
 #' @aliases nlm_random
 #' @rdname nlm_random
 #'

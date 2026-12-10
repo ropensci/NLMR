@@ -45,6 +45,9 @@ distance_gradient <- nlm_distancegradient(ncol = 100, nrow = 100,
 terra::plot(distance_gradient)
 }
 }
+\references{
+\insertRef{etheringtonNLMPyPython2015}{NLMR}
+}
 \seealso{
 \code{\link{nlm_edgegradient}},
 \code{\link{nlm_planargradient}}

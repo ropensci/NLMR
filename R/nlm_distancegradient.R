@@ -34,6 +34,9 @@
 #' @seealso \code{\link{nlm_edgegradient}},
 #' \code{\link{nlm_planargradient}}
 #'
+#' @references
+#' \insertRef{etheringtonNLMPyPython2015}{NLMR}
+#'
 #' @aliases nlm_distancegradient
 #' @rdname nlm_distancegradient
 #'

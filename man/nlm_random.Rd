@@ -44,3 +44,6 @@ terra::plot(random)
 }
 
 }
+\references{
+\insertRef{WithCrist1995}{NLMR}
+}

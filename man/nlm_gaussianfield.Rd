@@ -73,6 +73,7 @@ terra::plot(gaussian_field)
 
 }
 \references{
-Kéry & Royle (2016) \emph{Applied Hierarchical Modeling in Ecology}
-Chapter 20
+\insertRef{dietrichFastExactSimulation1997}{NLMR}
+
+\insertRef{KeryRoyle2021Spatial}{NLMR}
 }

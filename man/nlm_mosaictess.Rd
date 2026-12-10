@@ -38,12 +38,14 @@ If \code{TRUE} (default), the values are rescaled between 0-1.}
 SpatRaster
 }
 \description{
-Simulate a neutral landscape model using the tessellation approach introduced in Gaucherel (2008).
+Simulate a neutral landscape model using the tessellation
+approach introduced in \insertCiteOnly{gaucherelNeutralModelsPolygonal2008;textual}{NLMR}.
 }
 \details{
 \code{nlm_mosaictess} offers the first option of simulating a neutral landscape model
-described in Gaucherel (2008). It generates a random point pattern (germs)
-with an independent distribution and uses the Voronoi tessellation to simulate mosaic landscapes.
+described in \insertCiteOnly{gaucherelNeutralModelsPolygonal2008;textual}{NLMR}.
+It generates a random point pattern (germs) with an independent distribution
+and uses the Voronoi tessellation to simulate mosaic landscapes.
 }
 \examples{
 # simulate polygonal landscapes
@@ -56,6 +58,5 @@ terra::plot(mosaictess)
 
 }
 \references{
-Gaucherel, C. (2008) Neutral models for polygonal landscapes with linear
-networks. \emph{Ecological Modelling}, 219, 39 - 48.
+\insertRef{gaucherelNeutralModelsPolygonal2008}{NLMR}
 }

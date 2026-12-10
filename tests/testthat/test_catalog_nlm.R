@@ -6,6 +6,7 @@ test_that("catalog_nlm returns a tibble with expected columns", {
   expect_s3_class(out, "tbl_df")
   expect_named(out, c("algorithm", "group", "description", "variants", "reference"))
   expect_equal(nrow(out), 15)
+  expect_false(anyNA(out$reference))
 })
 
 test_that("catalog_nlm returns results ordered for browsing", {

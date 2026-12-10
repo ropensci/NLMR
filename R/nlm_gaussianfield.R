@@ -33,15 +33,9 @@
 #' more distinct from one another than closer cells.
 #'
 #' @references
-#' Dietrich, C. R., & Newsam, G. N. (1997). Fast and exact simulation of
-#' stationary Gaussian processes through circulant embedding of the covariance
-#' matrix. \emph{SIAM Journal on Scientific Computing}, 18(4), 1088–1107.
-#' \doi{10.1137/S1064827592240555}.
+#' \insertRef{dietrichFastExactSimulation1997}{NLMR}
 #'
-#' For an ecological example, see Kéry, M., & Royle, J. A. (2021).
-#' Spatial models of distribution and abundance.
-#' \emph{Applied Hierarchical Modeling in Ecology}, volume 2, section 9.2.
-#' \doi{10.1016/B978-0-12-809585-0.00009-0}.
+#' \insertRef{KeryRoyle2021Spatial}{NLMR}
 #'
 #' @examples
 #' # simulate random gaussian field

@@ -1,11 +1,13 @@
 #' nlm_mosaictess
 #'
-#' @description Simulate a neutral landscape model using the tessellation approach introduced in Gaucherel (2008).
+#' @description Simulate a neutral landscape model using the tessellation
+#' approach introduced in \insertCiteOnly{gaucherelNeutralModelsPolygonal2008;textual}{NLMR}.
 #'
 #' @details
 #' \code{nlm_mosaictess} offers the first option of simulating a neutral landscape model
-#' described in Gaucherel (2008). It generates a random point pattern (germs)
-#' with an independent distribution and uses the Voronoi tessellation to simulate mosaic landscapes.
+#' described in \insertCiteOnly{gaucherelNeutralModelsPolygonal2008;textual}{NLMR}.
+#' It generates a random point pattern (germs) with an independent distribution
+#' and uses the Voronoi tessellation to simulate mosaic landscapes.
 #'
 #' @param ncol [\code{numerical(1)}]\cr
 #' Number of columns forming the raster.
@@ -33,8 +35,7 @@
 #' }
 #'
 #' @references
-#' Gaucherel, C. (2008) Neutral models for polygonal landscapes with linear
-#' networks. \emph{Ecological Modelling}, 219, 39 - 48.
+#' \insertRef{gaucherelNeutralModelsPolygonal2008}{NLMR}
 #'
 #' @aliases nlm_polylands
 #' @rdname nlm_mosaictess

@@ -5,7 +5,7 @@
 #'
 #' @details
 #' Points are placed by simple sequential inhibition, inspired by the
-#' second method in Gaucherel (2008).
+#' second method in \insertCiteOnly{gaucherelNeutralModelsPolygonal2008;textual}{NLMR}.
 #'
 #' @param ncol [\code{numerical(1)}]\cr
 #' Number of columns forming the raster.
@@ -40,8 +40,7 @@
 #' }
 #'
 #' @references
-#' Gaucherel, C. (2008) Neutral models for polygonal landscapes with linear
-#' networks. \emph{Ecological Modelling}, 219, 39 - 48.
+#' \insertRef{gaucherelNeutralModelsPolygonal2008}{NLMR}
 #'
 #' @aliases nlm_mosaicgibbs
 #' @rdname nlm_mosaicgibbs

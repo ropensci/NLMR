@@ -24,7 +24,7 @@
 #'
 #' @details
 #' This is an adaptation of the modified random clusters algorithm by
-#' Saura & Martínez-Millán (2000).
+#' \insertCiteOnly{sauraLandscapePatternsSimulation;textual}{NLMR}.
 #' Each cluster is assigned a class at random using the weights in \code{ai}.
 #' The final class proportions can vary between simulations.
 #'
@@ -40,8 +40,7 @@
 #' }
 #'
 #' @references
-#' Saura, S. & Martínez-Millán, J. (2000) Landscape patterns simulation with a
-#' modified random clusters method. \emph{Landscape Ecology}, 15, 661 – 678.
+#' \insertRef{sauraLandscapePatternsSimulation}{NLMR}
 #'
 #' @aliases nlm_randomcluster
 #' @rdname nlm_randomcluster

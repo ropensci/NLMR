@@ -39,12 +39,9 @@
 #' }
 #'
 #' @references
-#' Travis, J.M.J. & Dytham, C. (2004). A method for simulating patterns of
-#' habitat availability at static and dynamic range margins. \emph{Oikos} , 104, 410–416.
+#' \insertRef{MethodSimulatingPatterns2004}{NLMR}
 #'
-#' Stein, M. L. (2002). Fast and exact simulation of fractional Brownian
-#' surfaces. \emph{Journal of Computational and Graphical Statistics}, 11(3),
-#' 587–599. \doi{10.1198/106186002466}.
+#' \insertRef{steinFastExactSimulation2002}{NLMR}
 #'
 #' @aliases nlm_fbm
 #' @rdname nlm_fbm

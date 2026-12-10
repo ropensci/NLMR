@@ -44,12 +44,9 @@
 #' }
 #'
 #' @references
-#' O'Neill, R. V., Gardner, R. H., & Turner, M. G. (1992). A hierarchical
-#' neutral model for landscape analysis. \emph{Landscape Ecology}, 7, 55–61.
-#' \doi{10.1007/BF02573957}.
+#' \insertRef{oneillHierarchicalNeutralModel1992}{NLMR}
 #'
-#' Keitt TH. 2000. Spectral representation of neutral landscapes.
-#' \emph{Landscape Ecology} 15:479-493.
+#' \insertRef{keittSpectralRepresentationNeutral}{NLMR}
 #'
 #' @aliases nlm_curds
 #' @rdname nlm_curds
