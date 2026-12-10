@@ -107,7 +107,8 @@ nlm_neigh <-
     cat <- categories - 1
     n_cells <- nrow * ncol
     no_cat <- as.integer(floor(proportions * n_cells))
-    no_cat[1] <- no_cat[1] + as.integer(n_cells - sum(no_cat))
+    first_positive <- which(proportions > 0)[1L]
+    no_cat[first_positive] <- no_cat[first_positive] + as.integer(n_cells - sum(no_cat))
 
     # Create an empty matrix of correct dimensions ----
     mat <- matrix(as.integer(0), nrow, ncol)
