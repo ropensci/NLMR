@@ -18,8 +18,8 @@ Vector with percentage/s to fill with curds (fill with habitat (value ==
 TRUE)).}
 
 \item{recursion_steps}{[\code{numerical(x)}]\cr
-Vector of successive cutting steps for the blocks (split 1 block into \code{x}
-blocks).}
+Vector of successive cutting steps for the blocks (split each block into
+\code{x} subdivisions along each axis).}
 
 \item{wheyes}{[\code{numerical(x)}]\cr
 Vector with percentage/s to fill with wheys, which fill matrix in an
@@ -45,11 +45,8 @@ habitat (value == TRUE) while the remaining blocks continue to be defined as mat
 The optional argument (\code{wheyes}) allows wheys to be added, in which a set proportion of cells that were
 declared matrix (value == FALSE) during recursion, are now set as habitat cells (value == TRUE).
 
-If \deqn{curds_{1} = curds_{2} = recursion_steps_{2} = ... = curds_{n} =
-recursion_steps_{n}} the models resembles a binary random map.
-
 Note that you can not set ncol and nrow with this landscape algorithm.
-The amount of cells and hence dimension of the raster is given by the vector product of the recursive steps.
+The raster is square with \code{prod(recursion_steps)} cells per side.
 }
 \examples{
 

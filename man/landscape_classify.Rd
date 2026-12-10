@@ -42,8 +42,7 @@ Mode 2: The number of elements in the weighting vector determines the number of 
     in the resulting matrix. The classes start with the value 1.
     If non-numerical levels are required, the user can specify a vector to turn the
     numerical factors into other data types, for example into character strings (i.e. class labels).
-    If the numerical vector of weightings does not sum up to 1, the sum of the
-    weightings is divided by the number of elements in the weightings vector and this is then used for the classification.
+    Weights are divided by their sum to get class proportions.
 
 Mode 3: For a given 'real' landscape the number of classes and the weightings are
     extracted and used to classify the given landscape (any given weighting parameter is

@@ -45,7 +45,7 @@ that has a central peak running perpendicular to the gradient direction.
 }
 \examples{
 
-# simulate random curdling
+# simulate an edge gradient
 edge_gradient <- nlm_edgegradient(ncol = 100, nrow = 100, direction = 80)
 
 \dontrun{

@@ -38,6 +38,13 @@ x <- NLMR::nlm_random(ncol = 100, nrow = 100)
 terra::plot(x)
 ```
 
+## Raster dimensions and resolution
+
+The generators use a local Cartesian coordinate system, and `resolution` is measured in metres.
+For most methods, `ncol` and `nrow` specify the output raster dimensions, but there are some exceptions.
+`nlm_mpd()` returns a square whose side is the largest odd integer at most `max(ncol, nrow)`, while `nlm_curds()` returns a square with `prod(recursion_steps)` cells per side.
+Moreover, `nlm_mosaicfield()` can also return a named list of rasters when `collect = TRUE` requests the cumulative steps.
+
 ## Combining landscapes
 
 NLM rasters can be combined to create new landscape patterns.
@@ -60,6 +67,7 @@ terra::plot(combined)
 ## Classifying categories
 
 `NLMR` generators can return continuous values, binary values, or class labels.
+When a categorical generator supports `rescale`, use `rescale = FALSE` to keep its original class codes.
 Use `landscape_classify()` to group continuous raster values into categories.
 This example turns a continuous gradient into four discrete classes.
 

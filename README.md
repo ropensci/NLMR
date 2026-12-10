@@ -24,8 +24,7 @@ reproducible framework.
 
 ## Installation
 
-NLMR is currently not available on CRAN. The only way to install NLMR at
-the moment is:
+Install the development version from GitHub.
 
 ``` r
 # install.packages("remotes")
@@ -52,8 +51,8 @@ random_curdling <- NLMR::nlm_curds(curds = c(0.5, 0.3, 0.6),
                                    recursion_steps = c(32, 6, 2))
 
 
-midpoint_displacememt <- NLMR::nlm_mpd(ncol = 100,
-                                       nrow = 100,
+midpoint_displacement <- NLMR::nlm_mpd(ncol = 101,
+                                       nrow = 101,
                                        roughness = 0.61)
 ```
 

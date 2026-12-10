@@ -8,9 +8,7 @@
 #' It performs the following steps:
 #'
 #' \describe{
-#'  \item{Initialization:}{Determine the smallest fit of
-#'  \code{max(ncol, nrow)} in \emph{n^2 + 1} and assign value to n.
-#'  Setup matrix of size (n^2 + 1)*(n^2 + 1).
+#'  \item{Initialization:}{Set up a square working grid.
 #'  Afterwards, assign a random value to the four corners of the matrix.}
 #'  \item{Square Step:}{For each square in the matrix, assign the average of
 #'  the four corner points plus a random value to the midpoint of that square.}
@@ -19,8 +17,8 @@
 #'  diamond.}
 #' }
 #'
-#' At each iteration the roughness, an approximation to common Hurst exponent,
-#' is reduced.
+#' The output is square, with the largest odd side length at most \code{max(ncol, nrow)}.
+#' The displacement scale is multiplied by \code{roughness} between iterations.
 #'
 #' @param ncol [\code{numerical(1)}]\cr
 #' Number of columns forming the raster.
@@ -39,8 +37,7 @@
 #' @param rescale [\code{logical(1)}]\cr If \code{TRUE} (default), the values
 #'                are rescaled between 0-1.
 #' @param verbose [\code{logical(1)}]\cr If \code{TRUE} (default), the user gets
-#' a warning that the functions changes the dimensions to an appropriate one for
-#' the algorithm.
+#' a warning when either requested dimension is even.
 #'
 #' @return SpatRaster
 #'

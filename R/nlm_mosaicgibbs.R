@@ -5,12 +5,8 @@
 #' @details
 #' \code{nlm_mosaicgibbs} offers the second option of simulating a neutral landscape model
 #' described in Gaucherel (2008).
-#' The method works in principal like the tessellation method (\code{nlm_mosaictess}),
-#' but instead of a random point pattern the algorithm fits a simulated realization of the Strauss
-#' process. The Strauss process starts with a given number of points and
-#' uses a minimization approach to fit a point pattern with a given interaction
-#' parameter (0 - hardcore process; 1 - Poisson process) and interaction radius
-#' (distance of points/germs being apart).
+#' The method works like the tessellation method (\code{nlm_mosaictess}),
+#' with germs placed by simple sequential inhibition.
 #'
 #' @param ncol [\code{numerical(1)}]\cr
 #' Number of columns forming the raster.
@@ -19,10 +15,10 @@
 #' @param resolution  [\code{numerical(1)}]\cr
 #' Resolution of the raster in metres.
 #' @param germs [\code{numerical(1)}]\cr
-#' Intensity parameter (non-negative integer).
+#' Number of points used to form the Voronoi polygons (at least two).
+#' Each point defines a polygon covering the part of the landscape closest to it.
 #' @param R [\code{numerical(1)}]\cr
-#' Interaction radius (non-negative integer) for the fitting of the spatial point
-#' pattern process - the min. distance between germs in map units.
+#' Minimum separation between germs, measured in grid cells.
 #' @param patch_classes [\code{numerical(1)}]\cr
 #' Number of classes for germs.
 #' @param user_seed [\code{numerical(1)}]\cr

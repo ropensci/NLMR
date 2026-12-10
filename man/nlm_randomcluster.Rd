@@ -29,7 +29,7 @@ Resolution of the raster in metres.}
 Defines the proportion of elements randomly selected to form
 clusters.}
 
-\item{ai}{Vector with the cluster type distribution (percentages of occupancy).
+\item{ai}{Vector of relative weights for assigning cluster types.
 This directly controls the number of types via the given length.}
 
 \item{neighbourhood}{[\code{numerical(1)}]\cr
@@ -43,7 +43,7 @@ Set random seed for the simulation.}
 If \code{TRUE} (default), the values are rescaled between 0-1.}
 }
 \value{
-SpatRaster with random values ranging from 0-1.
+SpatRaster with class labels, ranging from 0-1 if \code{rescale = TRUE}.
 }
 \description{
 Simulates a random cluster nearest-neighbour neutral landscape.

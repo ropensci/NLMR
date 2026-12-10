@@ -25,7 +25,8 @@ Number of rows forming the raster.}
 Resolution of the raster in metres.}
 
 \item{germs}{[\code{numerical(1)}]\cr
-Intensity parameter (non-negative integer).}
+Number of points used to form the Voronoi polygons (at least two).
+Each point defines a polygon covering the part of the landscape closest to it.}
 
 \item{user_seed}{[\code{numerical(1)}]\cr
 Set random seed for the simulation.}

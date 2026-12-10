@@ -40,7 +40,7 @@ Standard deviation of the mosaic displacement distribution}
 Set random seed for the simulation.}
 
 \item{collect}{[\code{logical(1)}]\cr
-Return a \code{SpatRaster} containing the cumulative field after each step
+The returned list includes a \code{SpatRaster} containing the cumulative field after each step
 from 1 through \code{n}. These fields are not normalized by the number of
 steps.}
 

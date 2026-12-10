@@ -14,14 +14,14 @@
 #' @param p [\code{numerical(1)}]\cr
 #' Defines the proportion of elements randomly selected to form
 #' clusters.
-#' @param ai Vector with the cluster type distribution (percentages of occupancy).
+#' @param ai Vector of relative weights for assigning cluster types.
 #' This directly controls the number of types via the given length.
 #' @param user_seed [\code{numerical(1)}]\cr
 #' Set random seed for the simulation.
 #' @param rescale [\code{logical(1)}]\cr
 #' If \code{TRUE} (default), the values are rescaled between 0-1.
 #'
-#' @return SpatRaster with random values ranging from 0-1.
+#' @return SpatRaster with class labels, ranging from 0-1 if \code{rescale = TRUE}.
 #'
 #' @details
 #' This is a direct implementation of steps A - D of the modified random clusters algorithm
