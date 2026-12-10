@@ -28,7 +28,8 @@ Number of rows forming the raster.}
 Resolution of the raster in metres.}
 
 \item{n}{[\code{numerical(1)}]\cr
-Number of steps over which the mosaic random field algorithm is run}
+Number of steps over which the mosaic random field algorithm is run.
+Use \code{NA} with \code{infinit = TRUE} to simulate only the infinite field.}
 
 \item{mosaic_mean}{[\code{numerical(1)}]\cr
 Mean value of the mosaic displacement distribution}

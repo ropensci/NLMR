@@ -13,13 +13,12 @@
 #' The raster is square with \code{prod(recursion_steps)} cells per side.
 #'
 #' @param curds [\code{numerical(x)}]\cr
-#' Fraction of existing habitat to keep at each level.
+#' Fraction of existing habitat to keep at each level, between 0 and 1.
 #' @param recursion_steps [\code{numerical(x)}]\cr
 #' Vector of successive cutting steps for the blocks (split each block into
 #' \code{x} subdivisions along each axis).
 #' @param wheyes [\code{numerical(x)}]\cr
-#' Vector with percentage/s to fill with wheys, which fill matrix in an
-#' additional step with habitat.
+#' Fraction of matrix to turn into habitat, with one value between 0 and 1 per level.
 #' @param resolution [\code{numerical(1)}]\cr
 #' Resolution of the resulting raster in metres.
 #' @param user_seed [\code{numerical(1)}]\cr
@@ -59,12 +58,13 @@ nlm_curds <- function(curds,
                       resolution = 1,
                       user_seed = NULL) {
 
-  checkmate::assert_numeric(curds)
-  if(!is.null(wheyes))checkmate::assert_numeric(wheyes)
+  checkmate::assert_numeric(curds, lower = 0, upper = 1, any.missing = FALSE)
+  checkmate::assert_numeric(wheyes, lower = 0, upper = 1, len = length(recursion_steps),
+                            any.missing = FALSE, null.ok = TRUE)
   checkmate::assert_integerish(recursion_steps)
   checkmate::assert_integerish(user_seed, len = 1, lower = 1, null.ok = TRUE)
   if (length(curds) != length(recursion_steps))
-    stop("Length of p and s differs.")
+    stop("curds and recursion_steps must have the same length.")
 
   if (!is.null(user_seed)) {
     set.seed(as.integer(user_seed))

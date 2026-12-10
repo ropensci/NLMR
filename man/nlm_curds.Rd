@@ -14,15 +14,14 @@ nlm_curds(
 }
 \arguments{
 \item{curds}{[\code{numerical(x)}]\cr
-Fraction of existing habitat to keep at each level.}
+Fraction of existing habitat to keep at each level, between 0 and 1.}
 
 \item{recursion_steps}{[\code{numerical(x)}]\cr
 Vector of successive cutting steps for the blocks (split each block into
 \code{x} subdivisions along each axis).}
 
 \item{wheyes}{[\code{numerical(x)}]\cr
-Vector with percentage/s to fill with wheys, which fill matrix in an
-additional step with habitat.}
+Fraction of matrix to turn into habitat, with one value between 0 and 1 per level.}
 
 \item{resolution}{[\code{numerical(1)}]\cr
 Resolution of the resulting raster in metres.}

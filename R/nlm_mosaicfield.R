@@ -9,7 +9,8 @@
 #' @param resolution  [\code{numerical(1)}]\cr
 #' Resolution of the raster in metres.
 #' @param n [\code{numerical(1)}]\cr
-#' Number of steps over which the mosaic random field algorithm is run
+#' Number of steps over which the mosaic random field algorithm is run.
+#' Use \code{NA} with \code{infinit = TRUE} to simulate only the infinite field.
 #' @param mosaic_mean [\code{numerical(1)}]\cr
 #' Mean value of the mosaic displacement distribution
 #' @param mosaic_sd [\code{numerical(1)}]\cr
@@ -72,6 +73,10 @@ nlm_mosaicfield <- function(ncol,
     checkmate::assert_logical(collect)
     checkmate::assert_logical(infinit)
     checkmate::assert_logical(rescale)
+
+    if (is.na(n) && !isTRUE(infinit)) {
+      stop("n can be NA only when infinit = TRUE.", call. = FALSE)
+    }
 
     if (!is.null(user_seed)) {
       set.seed(as.integer(user_seed))

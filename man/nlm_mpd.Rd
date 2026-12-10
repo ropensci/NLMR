@@ -42,7 +42,7 @@ Set random seed for the simulation.}
 are rescaled between 0-1.}
 
 \item{verbose}{[\code{logical(1)}]\cr If \code{TRUE} (default), the user gets
-a warning when either requested dimension is even.}
+a warning when the output dimensions differ from those requested.}
 }
 \value{
 SpatRaster

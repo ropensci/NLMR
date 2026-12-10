@@ -82,18 +82,21 @@ nlm_mosaicgibbs <- function(ncol,
   m <- sample(rep(1:patch_classes, length.out = germs))
   spatstat.geom::marks(x) <- m
 
-  # Coerce to SpatialPointsDataFrame to preserve marks for interpolation ----
-  strauss_points <- sf::st_as_sf(data.frame(x), coords = c("x", "y"))
+  germ_points <- sf::st_as_sf(data.frame(x), coords = c("x", "y"))
 
   # compute the voronoi tessellation and clip
   bounding_box <- sf::st_as_sfc(sf::st_bbox(c(xmin = 0, ymin = 0, xmax = ncol, ymax = nrow)))
   voronoi_tess <-
-    sf::st_voronoi(sf::st_union(strauss_points), envelope = bounding_box, dTolerance = 0.1)
+    sf::st_voronoi(sf::st_union(germ_points), envelope = bounding_box)
   voronoi_tess <-
     sf::st_intersection(sf::st_buffer(sf::st_cast(voronoi_tess), 0), bounding_box)
+  germ_ids <- sf::st_intersects(voronoi_tess, germ_points)
+  if (length(germ_ids) != germs || any(lengths(germ_ids) != 1L)) {
+    stop("Could not match Voronoi polygons to their germs.", call. = FALSE)
+  }
   voronoi_tess <-
     sf::st_sf(
-      value = strauss_points$marks,
+      value = germ_points$marks[unlist(germ_ids, use.names = FALSE)],
       geometry = sf::st_sfc(voronoi_tess)
     )
 

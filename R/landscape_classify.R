@@ -26,7 +26,8 @@
 #' @param weighting Vector of finite, non-negative weights with a positive sum.
 #' @param level_names Character vector of labels indexed by class code.
 #' @param real_land SpatRaster with real landscape (see details)
-#' @param mask_val Value to mask (refers to real_land)
+#' @param mask_val Value to mask (refers to real_land).
+#' When masking, \code{x} and \code{real_land} must have matching geometry.
 #'
 #' @return SpatRaster
 #'
@@ -92,16 +93,15 @@ landscape_classify <- function(x,
     stop("real_land must be a SpatRaster object.")
   }
 
-  if (!is.null(real_land) && !terra::compareGeom(x, real_land, stopOnError = FALSE)) {
-    stop("x and real_land must have matching geometry.")
-  }
-
   if (!is.null(weighting) && !is.null(n)) {
     warning("If both n and weighting are used, landscape_classify() will use weighting.")
   }
 
   if (!is.null(real_land)) {
     if (!is.null(mask_val)) {
+      if (!terra::compareGeom(x, real_land, stopOnError = FALSE)) {
+        stop("x and real_land must have matching geometry when masking.")
+      }
       x <- terra::mask(x, real_land, maskvalues = mask_val)
     }
 

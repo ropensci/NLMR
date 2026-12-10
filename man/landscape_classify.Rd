@@ -24,7 +24,8 @@ landscape_classify(
 
 \item{real_land}{SpatRaster with real landscape (see details)}
 
-\item{mask_val}{Value to mask (refers to real_land)}
+\item{mask_val}{Value to mask (refers to real_land).
+When masking, \code{x} and \code{real_land} must have matching geometry.}
 }
 \value{
 SpatRaster

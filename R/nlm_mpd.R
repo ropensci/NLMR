@@ -33,7 +33,7 @@
 #' @param rescale [\code{logical(1)}]\cr If \code{TRUE} (default), the values
 #'                are rescaled between 0-1.
 #' @param verbose [\code{logical(1)}]\cr If \code{TRUE} (default), the user gets
-#' a warning when either requested dimension is even.
+#' a warning when the output dimensions differ from those requested.
 #'
 #' @return SpatRaster
 #'
@@ -100,10 +100,8 @@ nlm_mpd <- function(ncol,
     mpd_raster <- util_rescale(mpd_raster)
   }
 
-  if (verbose == TRUE) {
-    if (ncol %% 2 == 0 | nrow %% 2 == 0) {
-      warning("nlm_mpd changes the dimensions of the SpatRaster if even ncols/nrows are chosen.")
-    }
+  if (verbose && (terra::ncol(mpd_raster) != ncol || terra::nrow(mpd_raster) != nrow)) {
+    warning("nlm_mpd changed the requested raster dimensions.", call. = FALSE)
   }
 
   mpd_raster <- util_update_metadata(mpd_raster)
