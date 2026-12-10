@@ -4,11 +4,11 @@
 #'  based on neighborhood characteristics.
 #'
 #' @details
-#' The algorithm draws a random cell and turns it into a given category based on
-#'  the probabilities \code{p_neigh} and \code{p_empty}, respectively. The decision is
-#'  based on the probability \code{p_neigh}, if there is any cell in the Moore- (8 cells) or
-#'  Von-Neumann-neighborhood (4 cells), otherwise it is based on \code{p_empty}. To create
-#'  clustered neutral landscape models, \code{p_empty} should be (significantly) smaller than
+#' The algorithm draws a random cell and assigns it to the current category
+#'  with probability \code{p_neigh} when any neighbor has a positive value,
+#'  and with probability \code{p_empty} otherwise. Neighborhoods wrap across
+#'  the raster edges. To create clustered neutral landscape models,
+#'  \code{p_empty} should be (significantly) smaller than
 #'  \code{p_neigh}. By default, the Von-Neumann-neighborhood is used to check adjacent
 #'  cells. The algorithm starts with the highest categorical value. If the
 #'  proportion of cells with this value is reached, the categorical value is
@@ -22,8 +22,8 @@
 #' @param resolution [\code{numerical(1)}]\cr
 #' Resolution of the raster in metres.
 #' @param p_neigh [\code{numerical(1)}]\cr
-#' Probability of a cell will turning into a value if there is any neighbor with the same or a
-#'  higher value. Must be greater than zero and at most one.
+#' Probability of assigning a category to a cell with a positive-valued neighbor.
+#' Must be greater than zero and at most one.
 #' @param p_empty [\code{numerical(1)}]\cr
 #' Probability a cell receives a value if all neighbors have no value (i.e.
 #' zero). Must be greater than zero and at most one.

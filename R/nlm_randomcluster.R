@@ -23,8 +23,10 @@
 #' @return SpatRaster with class labels, ranging from 0-1 if \code{rescale = TRUE}.
 #'
 #' @details
-#' This is a direct implementation of steps A - D of the modified random clusters algorithm
-#' by Saura & Martínez-Millán (2000), which creates naturalistic patchy patterns.
+#' This is an adaptation of the modified random clusters algorithm by
+#' Saura & Martínez-Millán (2000).
+#' Each cluster is assigned a class at random using the weights in \code{ai}.
+#' The final class proportions can vary between simulations.
 #'
 #'
 #' @examples

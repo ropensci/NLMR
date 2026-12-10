@@ -33,8 +33,15 @@
 #' more distinct from one another than closer cells.
 #'
 #' @references
-#' Kéry & Royle (2016) \emph{Applied Hierarchical Modeling in Ecology}
-#' Chapter 20
+#' Dietrich, C. R., & Newsam, G. N. (1997). Fast and exact simulation of
+#' stationary Gaussian processes through circulant embedding of the covariance
+#' matrix. \emph{SIAM Journal on Scientific Computing}, 18(4), 1088–1107.
+#' \doi{10.1137/S1064827592240555}.
+#'
+#' For an ecological example, see Kéry, M., & Royle, J. A. (2021).
+#' Spatial models of distribution and abundance.
+#' \emph{Applied Hierarchical Modeling in Ecology}, volume 2, section 9.2.
+#' \doi{10.1016/B978-0-12-809585-0.00009-0}.
 #'
 #' @examples
 #' # simulate random gaussian field

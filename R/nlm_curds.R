@@ -3,8 +3,8 @@
 #' @description Simulates a random curd neutral landscape model with optional wheys.
 #'
 #' @details Random curdling recursively subdivides the plane into blocks.
-#' At each level of the recursion, a fraction of the blocks are declared as
-#' habitat (value == TRUE) while the remaining blocks continue to be defined as matrix (value == FALSE) and enter the next recursive cycle.
+#' At each level, a fraction of the existing habitat stays habitat and the
+#' rest becomes matrix.
 #'
 #' The optional argument (\code{wheyes}) allows wheys to be added, in which a set proportion of cells that were
 #' declared matrix (value == FALSE) during recursion, are now set as habitat cells (value == TRUE).
@@ -13,8 +13,7 @@
 #' The raster is square with \code{prod(recursion_steps)} cells per side.
 #'
 #' @param curds [\code{numerical(x)}]\cr
-#' Vector with percentage/s to fill with curds (fill with habitat (value ==
-#' TRUE)).
+#' Fraction of existing habitat to keep at each level.
 #' @param recursion_steps [\code{numerical(x)}]\cr
 #' Vector of successive cutting steps for the blocks (split each block into
 #' \code{x} subdivisions along each axis).
@@ -45,11 +44,12 @@
 #' }
 #'
 #' @references
+#' O'Neill, R. V., Gardner, R. H., & Turner, M. G. (1992). A hierarchical
+#' neutral model for landscape analysis. \emph{Landscape Ecology}, 7, 55–61.
+#' \doi{10.1007/BF02573957}.
+#'
 #' Keitt TH. 2000. Spectral representation of neutral landscapes.
 #' \emph{Landscape Ecology} 15:479-493.
-#'
-#' Szaro, Robert C., and David W. Johnston, eds. Biodiversity in managed
-#' landscapes: theory and practice. \emph{Oxford University Press}, USA, 1996.
 #'
 #' @aliases nlm_curds
 #' @rdname nlm_curds

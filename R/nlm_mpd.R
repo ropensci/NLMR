@@ -3,18 +3,14 @@
 #' @description Simulates a midpoint displacement neutral landscape model.
 #'
 #' @details
-#' The algorithm is a direct implementation of the midpoint displacement
-#' algorithm.
-#' It performs the following steps:
+#' This is a variant of the diamond-square midpoint displacement algorithm.
 #'
 #' \describe{
-#'  \item{Initialization:}{Set up a square working grid.
+#'  \item{Initialization}{Set up a square working grid.
 #'  Afterwards, assign a random value to the four corners of the matrix.}
-#'  \item{Square Step:}{For each square in the matrix, assign the average of
-#'  the four corner points plus a random value to the midpoint of that square.}
-#'  \item{Diamond Step:}{For each diamond in the matrix, assign the average
-#'  of the four corner points plus a random value to the midpoint of that
-#'  diamond.}
+#'  \item{Diamond step}{Fill the centres of squares using nearby grid values
+#'  plus a random displacement.}
+#'  \item{Square step}{Fill the centres of diamonds in the same way.}
 #' }
 #'
 #' The output is square, with the largest odd side length at most \code{max(ncol, nrow)}.

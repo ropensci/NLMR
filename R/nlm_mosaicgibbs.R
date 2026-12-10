@@ -1,12 +1,11 @@
 #' nlm_mosaicgibbs
 #'
-#' @description Simulate a neutral landscape model using the Gibbs algorithm introduced in Gaucherel (2008).
+#' @description Simulate a Voronoi tessellation from points placed with a
+#' minimum separation.
 #'
 #' @details
-#' \code{nlm_mosaicgibbs} offers the second option of simulating a neutral landscape model
-#' described in Gaucherel (2008).
-#' The method works like the tessellation method (\code{nlm_mosaictess}),
-#' with germs placed by simple sequential inhibition.
+#' Points are placed by simple sequential inhibition, inspired by the
+#' second method in Gaucherel (2008).
 #'
 #' @param ncol [\code{numerical(1)}]\cr
 #' Number of columns forming the raster.
@@ -74,7 +73,7 @@ nlm_mosaicgibbs <- function(ncol,
     set.seed(as.integer(user_seed))
   }
 
-  # create point pattern (germs); step 2 in section 2.2 of Gauchel 2008
+  # Place Voronoi seed points with a minimum separation.
   x <- spatstat.random::rSSI(R, germs, win = spatstat.geom::owin(c(0, ncol), c(0, nrow)))
   if (spatstat.geom::npoints(x) < germs) {
     stop("Could not place all germs. Use fewer germs or a smaller R.", call. = FALSE)

@@ -3,7 +3,7 @@ title: "Basic Usage of NLMR"
 author: "Marco Sciaini, Craig E.Simpkins, Jakub Nowosad"
 date: "`r Sys.Date()`"
 output: rmarkdown::html_vignette
-bibliography: Citations.bib
+bibliography: "`r system.file('NLMR.bib', package = 'NLMR')`"
 vignette: >
   %\VignetteIndexEntry{Basic Usage of NLMR}
   %\VignetteEngine{knitr::rmarkdown}
@@ -16,16 +16,16 @@ library(NLMR)
 ```
 
 `NLMR` is an R package for simulating neutral landscape models (NLMs): synthetic landscapes used to explore landscape-scale ecological patterns and processes.
-The package follows the same general idea as the Python package `NLMpy` [see @Etheringtonnlmr2015], but returns results as `SpatRaster` objects so they can be used directly with `terra` and other raster workflows.
+The package follows the same general idea as the Python package `NLMpy` [see @etheringtonNLMPyPython2015] and returns results as `SpatRaster` objects so they can be used directly with `terra` and other raster workflows.
 Most of the common NLMs described in the literature are available.
 The package also includes tools for classifying continuous outputs into categories.
 
-For more background on neutral landscape models and the package design, see the accompanying publication Sciani, Fritsch, Scherer and Simpkins [-@Sciani2018].
+For more background on neutral landscape models and the package design, see the accompanying paper by @sciainiNLMRLandscapetoolsIntegrated.
 
 ## Quickstart
 
 `NLMR` exposes 15 exported landscape-generation functions covering 16 algorithm variants.
-The variants span a spectrum of spatial structure, from spatially random landscapes (`nlm_random`) through intermediate patterned forms to deterministic planar gradients (`nlm_planargradient`) [see @Palmer1992].
+The variants span a spectrum of spatial structure, from spatially random landscapes (`nlm_random`) through intermediate patterned forms to planar gradients (`nlm_planargradient`) [see @palmerCoexistenceSpeciesFractal1992].
 The curdling generator, `nlm_curds()`, can produce either random curdling or wheyed curdling, which is why the package has one more algorithm variant than exported function.
 For a full browseable catalog of generators, use `catalog_nlm()`.
 

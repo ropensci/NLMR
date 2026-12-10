@@ -21,7 +21,8 @@
 #' from 1 through \code{n}. These fields are not normalized by the number of
 #' steps.
 #' @param infinit [\code{logical(1)}]\cr
-#' return raster of the random mosaic field algorithm with infinite steps
+#' If \code{TRUE}, simulate a Gaussian field with fixed exponential spatial
+#' correlation. \code{mosaic_mean} and \code{mosaic_sd} apply to the finite sum.
 #' @param rescale [\code{logical(1)}]\cr
 #' If \code{TRUE} (default), the values are rescaled between 0-1.
 #'
