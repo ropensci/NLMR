@@ -65,13 +65,14 @@ test_that("landscape_classify accepts real_land with mask", {
   expect_true(any(is.na(values_out)))
 })
 
-test_that("landscape_classify rejects mismatched real_land geometry", {
-  x <- rast(ncol = 4, nrow = 3)
-  values(x) <- runif(ncell(x))
-  real_land <- rast(ncol = 5, nrow = 3)
-  values(real_land) <- rep(c(1L, 2L, 3L, 2L, 1L), length.out = ncell(real_land))
+test_that("landscape_classify requires matching geometry only when masking", {
+  x <- rast(ncol = 4, nrow = 3, vals = 1:12)
+  real_land <- rast(ncol = 5, nrow = 3, vals = rep(1:3, each = 5))
 
-  expect_error(landscape_classify(x, real_land = real_land), "matching geometry")
+  out <- landscape_classify(x, real_land = real_land)
+  expect_equal(values(out, mat = FALSE), rep(1:3, each = 4))
+  expect_error(landscape_classify(x, real_land = real_land, mask_val = 1),
+               "matching geometry")
 })
 
 test_that("landscape_classify handles tied and degenerate values", {
