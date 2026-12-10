@@ -2,6 +2,7 @@
 output: 
   github_document
 always_allow_html: true
+bibliography: inst/REFERENCES.bib
 ---
 
 ```{r, echo = FALSE}
@@ -25,8 +26,9 @@ knitr::opts_chunk$set(
 
 # NLMR <img src="man/figures/logo.png" align="right" width="150" />
 
-**NLMR** is an ``R`` package for simulating **n**eutral **l**andscape **m**odels (NLM). Designed to be a generic framework like [NLMpy](https://pypi.org/project/nlmpy/), it leverages the ability to simulate the most common NLM that are described in the ecological literature. 
-**NLMR** builds on the advantages of the **terra** package and returns all simulations as ``SpatRaster`` objects, thus ensuring direct compatibility with common GIS tasks and a flexible and simple usage.
+**NLMR** is an ``R`` package for simulating **n**eutral **l**andscape **m**odels (NLMs).
+Designed to be a generic framework like [NLMpy](https://pypi.org/project/nlmpy/) [@etheringtonNLMPyPython2015], it leverages the ability to simulate the most common NLMs that are described in the ecological literature.
+**NLMR** uses the **terra** package and returns simulations as ``SpatRaster`` objects, thus ensuring direct compatibility with common GIS tasks and a flexible and simple usage.
 Furthermore, it simulates NLMs within a self-contained, reproducible framework.
 
 ## Installation
@@ -64,7 +66,8 @@ midpoint_displacement <- NLMR::nlm_mpd(ncol = 101,
 
 ## Overview
 
-**NLMR** supplies 15 NLM algorithms, with several options to simulate derivatives of them. The algorithms differ from each other in spatial auto-correlation, from no auto-correlation (random NLM) to a constant gradient (planar gradients):
+**NLMR** supplies 15 NLM algorithms, with several options to simulate derivatives of them.
+The algorithms differ from each other in spatial autocorrelation, from no autocorrelation (random NLM) to a constant gradient (planar gradients).
 
 ```{r overview-table, echo=FALSE, message=FALSE, warning=FALSE, results='asis'}
 library(kableExtra)
@@ -121,8 +124,13 @@ for (nm in names(model_info)) {
 
 * Please [report any issues or bugs](https://github.com/ropensci/NLMR/issues/new/).
 * License: GPL3
-* Get citation information for `NLMR` in R doing `citation(package = 'NLMR')`
+* Get citation information for `NLMR` [@sciainiNLMRLandscapetoolsIntegrated] in R by running `citation(package = 'NLMR')`.
 * We are very open to contributions - if you are interested check out our [Contributor Guidelines](CONTRIBUTING.md).
     * Please note that this project is released with a [Contributor Code of Conduct](CONDUCT.md). By participating in this project you agree to abide by its terms.
+
+## References
+
+::: {#refs}
+:::
 
 [![ropensci_footer](https://ropensci.org/public_images/github_footer.png)](https://ropensci.org/)
