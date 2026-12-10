@@ -25,4 +25,11 @@ test_that("nlm_randomcluster reproduces output with user_seed", {
   expect_equal(terra::values(cluster_a), terra::values(cluster_b))
 })
 
+test_that("nlm_randomcluster fills the grid when no clusters form", {
+  for (p in c(0, 0.01)) {
+    x <- nlm_randomcluster(8, 10, p = p, ai = c(1, 0), user_seed = 1, rescale = FALSE)
+    expect_equal(as.vector(terra::values(x)), rep(1, 80))
+  }
+})
+
 # nolint end

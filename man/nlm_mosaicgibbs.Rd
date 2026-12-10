@@ -30,10 +30,10 @@ Number of points used to form the Voronoi polygons (at least two).
 Each point defines a polygon covering the part of the landscape closest to it.}
 
 \item{R}{[\code{numerical(1)}]\cr
-Minimum separation between germs, measured in grid cells.}
+Non-negative minimum separation between germs, measured in grid cells.}
 
 \item{patch_classes}{[\code{numerical(1)}]\cr
-Number of classes for germs.}
+Number of classes for germs, between 1 and \code{germs}.}
 
 \item{user_seed}{[\code{numerical(1)}]\cr
 Set random seed for the simulation.}

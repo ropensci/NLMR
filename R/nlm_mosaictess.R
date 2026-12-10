@@ -50,9 +50,11 @@ nlm_mosaictess <- function(ncol,
   # Check function arguments ----
   checkmate::assert_count(ncol, positive = TRUE)
   checkmate::assert_count(nrow, positive = TRUE)
-  checkmate::assert_numeric(resolution)
-  checkmate::assert_numeric(germs)
-  checkmate::assert_integerish(user_seed, len = 1, lower = 1, null.ok = TRUE)
+  checkmate::assert_number(resolution, finite = TRUE)
+  checkmate::assert_true(resolution > 0)
+  checkmate::assert_int(germs, lower = 2, tol = 0)
+  checkmate::assert_int(user_seed, lower = 1, null.ok = TRUE)
+  checkmate::assert_flag(rescale)
 
   if (!is.null(user_seed)) {
     set.seed(as.integer(user_seed))
@@ -69,7 +71,7 @@ nlm_mosaictess <- function(ncol,
   rnd_points <- sf::st_union(sf::st_sample(bounding_box, germs))
 
   # compute the voronoi tessellation ----
-  voronoi_tess <- sf::st_voronoi(rnd_points)
+  voronoi_tess <- sf::st_voronoi(rnd_points, envelope = bounding_box)
 
   # clip and give random values ----
   voronoi_tess <- sf::st_intersection(sf::st_cast(voronoi_tess), bounding_box)

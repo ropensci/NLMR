@@ -8,10 +8,9 @@
 #'     The Jenks optimization seeks to minimize the variance within categories,
 #'     while maximizing the variance between categories.
 #'
-#' Mode 2: The number of elements in the weighting vector determines the number of classes
-#'     in the resulting matrix. The classes start with the value 1.
-#'     If non-numerical levels are required, the user can specify a vector to turn the
-#'     numerical factors into other data types, for example into character strings (i.e. class labels).
+#' Mode 2: Class codes correspond to positions in the weighting vector.
+#'     Classes with zero weight are skipped.
+#'     Use \code{level_names} to give the classes text labels.
 #'     Weights are divided by their sum to get class proportions.
 #'
 #' Mode 3: For a given 'real' landscape the number of classes and the weightings are
@@ -24,15 +23,17 @@
 #'
 #' @param x SpatRaster
 #' @param n Number of classes
-#' @param weighting Vector of numeric values that are considered to be habitat percentages (see details)
-#' @param level_names Vector of names for the factor levels.
+#' @param weighting Vector of finite, non-negative weights with a positive sum.
+#' @param level_names Character vector of labels indexed by class code.
 #' @param real_land SpatRaster with real landscape (see details)
 #' @param mask_val Value to mask (refers to real_land)
 #'
 #' @return SpatRaster
 #'
 #' @examples
-#' \dontrun{
+#' fractal_landscape <- nlm_fbm(20, 20, user_seed = 1)
+#' gradient_landscape <- nlm_planargradient(20, 20, direction = 90)
+#'
 #' # Mode 1
 #' landscape_classify(fractal_landscape,
 #'                    n = 3,
@@ -51,13 +52,10 @@
 #' fractal_landscape_real <- landscape_classify(fractal_landscape, real_land = real_land)
 #' fractal_landscape_mask <- landscape_classify(fractal_landscape, real_land = real_land, mask_val = 1)
 #'
-#' landscapes <- list(
-#'   '1 nlm' = fractal_landscape,
-#'   '2 real' = real_land,
-#'   '3 result' = fractal_landscape_real,
-#'   '4 result with mask' = fractal_landscape_mask
-#' )
-#'
+#' \dontrun{
+#' landscapes <- c(fractal_landscape, real_land, fractal_landscape_real,
+#'                 fractal_landscape_mask)
+#' names(landscapes) <- c("NLM", "Reference", "Classified", "Masked")
 #' terra::plot(landscapes)
 #' }
 #'
@@ -80,10 +78,11 @@ landscape_classify <- function(x,
     checkmate::assert_count(n, positive = TRUE)
   }
   if (!is.null(weighting)) {
-    checkmate::assert_numeric(weighting, any.missing = TRUE)
+    checkmate::assert_numeric(weighting, lower = 0, finite = TRUE,
+                              min.len = 1, any.missing = FALSE)
   }
   if (!is.null(level_names)) {
-    checkmate::assert_character(level_names, min.len = 1)
+    checkmate::assert_character(level_names, min.len = 1, any.missing = FALSE)
   }
   if (!is.null(mask_val)) {
     checkmate::assert_numeric(mask_val, len = 1, any.missing = FALSE)
@@ -122,7 +121,7 @@ landscape_classify <- function(x,
       if (is.null(n)) {
         stop("Either n, weighting, or real_land must be supplied.")
       }
-      values_x <- as.vector(terra::values(x, mat = FALSE))
+      values_x <- as.numeric(terra::values(x, mat = FALSE))
       x_vals <- values_x[!is.na(values_x)]
       if (length(x_vals) == 0) {
         return(x)
@@ -140,15 +139,20 @@ landscape_classify <- function(x,
     }
   }
 
-  if (!is.null(level_names) &&
-      !all(is.na(terra::values(x, mat = FALSE)))) {
-    x <- terra::as.factor(x)
-    lv <- levels(x)[[1]]
-    if (length(level_names) < nrow(lv)) {
-      stop("level_names must have at least as many entries as classes.")
+  if (!is.null(level_names)) {
+    class_ids <- terra::values(x)
+    for (layer in seq_len(ncol(class_ids))) {
+      ids <- sort(unique(class_ids[, layer]))
+      if (!length(ids)) {
+        next
+      }
+      if (any(ids > length(level_names))) {
+        stop("level_names must include an entry for each class ID used.")
+      }
+      categories <- data.frame(ID = ids, label = level_names[ids])
+      names(categories)[2L] <- names(x)[layer]
+      x <- terra::categories(x, layer = layer, value = categories)
     }
-    lv[[2]] <- level_names[lv$ID]
-    levels(x) <- list(lv)
   }
 
   x
@@ -164,15 +168,11 @@ landscape_classify <- function(x,
     return(x)
   }
 
-  boundary_values <- util_calc_boundaries(x_vals,
-                                          cumulative_proportions)
-  breaks <- unique(c(-Inf, boundary_values))
-
-  # Classify the matrix based on the boundary values ----
-  terra::values(x) <- as.integer(base::cut(x_vals,
-                                           breaks = breaks,
-                                           include.lowest = TRUE,
-                                           labels = FALSE))
+  classes <- which(diff(c(0, cumulative_proportions)) > 0)
+  limits <- cumulative_proportions[classes]
+  boundaries <- util_calc_boundaries(x_vals, limits[-length(limits)])
+  intervals <- findInterval(x_vals, boundaries, left.open = TRUE)
+  terra::values(x) <- classes[intervals + 1L]
 
   x
 
@@ -180,35 +180,28 @@ landscape_classify <- function(x,
 
 .getJenksBreaks <- function(var, k) {
 
+  if (any(!is.finite(var))) {
+    stop("Jenks classification requires finite values.")
+  }
   n_unique <- length(unique(var))
   if (n_unique == 0) {
     return(numeric())
   }
 
-  # if more breaks than unique values, segfault, so avoid
+  # Each Jenks class needs at least one distinct value.
   k <- min(k, n_unique)
   d <- sort(var)
-  unique(rcpp_get_jenksbreaks(d, k))
+  breaks <- rcpp_get_jenksbreaks(d, k)
+  breaks[1L] <- -Inf
+  unique(breaks)
 }
 
 util_w2cp <- function(weighting) {
-  na <- sum(is.na(weighting))
-  if (na > 0) {
-    na_replace <- (1 - sum(weighting, na.rm = TRUE)) / na
-    weighting[is.na(weighting)] <- na_replace
+  total <- sum(weighting)
+  if (!is.finite(total) || total <= 0) {
+    stop("weighting must sum to a finite positive value.")
   }
-
-  w <- weighting
-  if (any(w < 0, na.rm = TRUE)) {
-    stop("weighting must be non-negative.")
-  }
-  total <- sum(w, na.rm = TRUE)
-  if (isTRUE(all.equal(total, 0))) {
-    stop("weighting must sum to a positive value.")
-  }
-  proportions <- w / total
-  cumulative_proportions <- cumsum(proportions)
-  return(cumulative_proportions)
+  cumsum(weighting / total)
 }
 
 # util_calc_boundaries

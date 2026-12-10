@@ -18,9 +18,9 @@
 #' Number of points used to form the Voronoi polygons (at least two).
 #' Each point defines a polygon covering the part of the landscape closest to it.
 #' @param R [\code{numerical(1)}]\cr
-#' Minimum separation between germs, measured in grid cells.
+#' Non-negative minimum separation between germs, measured in grid cells.
 #' @param patch_classes [\code{numerical(1)}]\cr
-#' Number of classes for germs.
+#' Number of classes for germs, between 1 and \code{germs}.
 #' @param user_seed [\code{numerical(1)}]\cr
 #' Set random seed for the simulation.
 #' @param rescale [\code{logical(1)}]\cr If \code{TRUE} (default), the values
@@ -62,12 +62,13 @@ nlm_mosaicgibbs <- function(ncol,
   # Check function arguments ----
   checkmate::assert_count(ncol, positive = TRUE)
   checkmate::assert_count(nrow, positive = TRUE)
-  checkmate::assert_numeric(resolution)
-  checkmate::assert_numeric(germs)
-  checkmate::assert_numeric(R)
-  checkmate::assert_count(patch_classes, positive = TRUE)
-  checkmate::assert_integerish(user_seed, len = 1, lower = 1, null.ok = TRUE)
-  checkmate::assert_logical(rescale)
+  checkmate::assert_number(resolution, finite = TRUE)
+  checkmate::assert_true(resolution > 0)
+  checkmate::assert_int(germs, lower = 2, tol = 0)
+  checkmate::assert_number(R, lower = 0, finite = TRUE)
+  checkmate::assert_int(patch_classes, lower = 1, upper = germs, tol = 0)
+  checkmate::assert_int(user_seed, lower = 1, null.ok = TRUE)
+  checkmate::assert_flag(rescale)
 
   if (!is.null(user_seed)) {
     set.seed(as.integer(user_seed))
@@ -75,6 +76,9 @@ nlm_mosaicgibbs <- function(ncol,
 
   # create point pattern (germs); step 2 in section 2.2 of Gauchel 2008
   x <- spatstat.random::rSSI(R, germs, win = spatstat.geom::owin(c(0, ncol), c(0, nrow)))
+  if (spatstat.geom::npoints(x) < germs) {
+    stop("Could not place all germs. Use fewer germs or a smaller R.", call. = FALSE)
+  }
 
   # ... and randomly allocate attribute class (here point pattern mark)
   m <- sample(rep(1:patch_classes, length.out = germs))
@@ -84,15 +88,11 @@ nlm_mosaicgibbs <- function(ncol,
   strauss_points <- sf::st_as_sf(data.frame(x), coords = c("x", "y"))
 
   # compute the voronoi tessellation and clip
+  bounding_box <- sf::st_as_sfc(sf::st_bbox(c(xmin = 0, ymin = 0, xmax = ncol, ymax = nrow)))
   voronoi_tess <-
-    sf::st_voronoi(sf::st_union(strauss_points), dTolerance = 0.1)
+    sf::st_voronoi(sf::st_union(strauss_points), envelope = bounding_box, dTolerance = 0.1)
   voronoi_tess <-
-    sf::st_intersection(sf::st_buffer(sf::st_cast(voronoi_tess), 0),
-                        sf::st_as_sfc(sf::st_bbox(sf::st_as_sf(
-                          data.frame(x = c(0, ncol),
-                                     y = c(0, nrow)),
-                                     coords = c("x", "y")
-                        ))))
+    sf::st_intersection(sf::st_buffer(sf::st_cast(voronoi_tess), 0), bounding_box)
   voronoi_tess <-
     sf::st_sf(
       value = strauss_points$marks,

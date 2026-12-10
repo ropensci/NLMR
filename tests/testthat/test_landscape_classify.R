@@ -32,6 +32,25 @@ test_that("landscape_classify respects weighting for SpatRaster", {
   expect_true(all(is.na(values_out) | values_out %in% 1:2))
 })
 
+test_that("landscape_classify keeps and labels a singleton Jenks class", {
+  x <- rast(nrow = 1, ncol = 4, vals = c(0, 100, 101, 102))
+  labels <- c("Low", "High")
+  out <- landscape_classify(x, n = 2, level_names = labels)
+  expect_equal(as.vector(values(out)), c(1L, 2L, 2L, 2L))
+  expect_equal(terra::cats(out)[[1L]][[2L]], labels)
+})
+
+test_that("landscape_classify skips classes with zero weight", {
+  x <- rast(nrow = 1, ncol = 4, nlyrs = 2, vals = c(1:4, rep(NA_real_, 4)))
+  expect_warning(
+    out <- landscape_classify(x, weighting = c(0, 0.5, 0, 0.5), level_names = letters[1:4]),
+    NA
+  )
+  expect_equal(as.vector(values(out[[1L]])), c(2L, 2L, 4L, 4L))
+  expect_equal(terra::cats(out)[[1L]][[2L]], c("b", "d"))
+  expect_true(all(is.na(values(out[[2L]]))))
+})
+
 test_that("landscape_classify accepts real_land with mask", {
   x <- rast(ncol = 4, nrow = 3)
   values(x) <- runif(ncell(x))
@@ -59,7 +78,13 @@ test_that("landscape_classify handles tied and degenerate values", {
   tied <- rast(nrow = 1, ncol = 6, vals = c(0, 0, 1, 1, 2, NA))
   expect_equal(
     as.vector(values(landscape_classify(tied, n = 5), mat = FALSE)),
-    c(1L, 1L, 1L, 1L, 2L, NA)
+    c(1L, 1L, 2L, 2L, 3L, NA)
+  )
+
+  binary <- rast(nrow = 1, ncol = 3, vals = c(FALSE, TRUE, NA))
+  expect_equal(
+    as.vector(values(landscape_classify(binary, n = 2), mat = FALSE)),
+    c(1L, 2L, NA)
   )
 
   negative <- rast(nrow = 1, ncol = 6,

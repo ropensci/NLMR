@@ -26,10 +26,9 @@ Number of rows forming the raster.}
 Resolution of the raster in metres.}
 
 \item{p}{[\code{numerical(1)}]\cr
-Defines the proportion of elements randomly selected to form
-clusters.}
+Probability, from 0 to 1, that a cell is initially selected to form a cluster.}
 
-\item{ai}{Vector of relative weights for assigning cluster types.
+\item{ai}{Finite, non-negative weights with a positive sum for assigning cluster types.
 This directly controls the number of types via the given length.}
 
 \item{neighbourhood}{[\code{numerical(1)}]\cr

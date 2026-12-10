@@ -12,9 +12,8 @@
 #' Clusters are defined using a set of neighbourhood structures,
 #'  4 (Rook's or von Neumann neighbourhood) (default), 8 (Queen's or Moore neighbourhood).
 #' @param p [\code{numerical(1)}]\cr
-#' Defines the proportion of elements randomly selected to form
-#' clusters.
-#' @param ai Vector of relative weights for assigning cluster types.
+#' Probability, from 0 to 1, that a cell is initially selected to form a cluster.
+#' @param ai Finite, non-negative weights with a positive sum for assigning cluster types.
 #' This directly controls the number of types via the given length.
 #' @param user_seed [\code{numerical(1)}]\cr
 #' Set random seed for the simulation.
@@ -59,38 +58,46 @@ nlm_randomcluster <- function(ncol, nrow,
   # Check function arguments ----
   checkmate::assert_count(ncol, positive = TRUE)
   checkmate::assert_count(nrow, positive = TRUE)
-  checkmate::assert_numeric(resolution)
-  checkmate::assert_numeric(p)
-  checkmate::assert_true(p <= 1)
-  checkmate::assert_numeric(ai)
-  checkmate::assert_true(neighbourhood == 4 || neighbourhood == 8)
-  checkmate::assert_integerish(user_seed, len = 1, lower = 1, null.ok = TRUE)
-  checkmate::assert_logical(rescale)
+  checkmate::assert_number(resolution, finite = TRUE)
+  checkmate::assert_true(resolution > 0)
+  checkmate::assert_number(p, lower = 0, upper = 1)
+  checkmate::assert_numeric(ai, lower = 0, finite = TRUE, min.len = 1, any.missing = FALSE)
+  checkmate::assert_choice(neighbourhood, c(4, 8))
+  checkmate::assert_int(user_seed, lower = 1, null.ok = TRUE)
+  checkmate::assert_flag(rescale)
+
+  total_weight <- sum(ai)
+  if (!is.finite(total_weight) || total_weight <= 0) {
+    stop("ai must sum to a finite positive value.")
+  }
 
   if (!is.null(user_seed)) {
     set.seed(as.integer(user_seed))
   }
 
   # Step A - Create percolation map
-  ranclumap <- nlm_percolation(ncol, nrow, p, resolution = resolution)
+  ranclumap <- nlm_percolation(ncol, nrow, resolution = resolution, prob = p)
 
   # Step B - Cluster identification (clustering of adjoining pixels)
-  ranclumap <- terra::ifel(ranclumap, 1, NA)
-  ranclumap <- terra::patches(
-    ranclumap,
-    directions = neighbourhood,
-    values = FALSE,
-    zeroAsNA = TRUE,
-    allowGaps = FALSE
-  )
+  if (any(terra::values(ranclumap) == 1)) {
+    ranclumap <- terra::ifel(ranclumap, 1, NA)
+    ranclumap <- terra::patches(
+      ranclumap,
+      directions = neighbourhood,
+      values = FALSE,
+      zeroAsNA = TRUE,
+      allowGaps = FALSE
+    )
 
-  # Step C - Cluster type assignation
-  # number of different cluster
-  numclu <- max(terra::values(ranclumap), na.rm = TRUE)
-  # assign to each cluster nr a new category given by Ai
-  clutyp <- sample(seq_along(ai), numclu, replace = TRUE, prob = ai)
-  # write back new category nr
-  terra::values(ranclumap) <- clutyp[terra::values(ranclumap)]
+    # Step C - Assign a class to each cluster
+    patch_ids <- terra::values(ranclumap)
+    classes <- sample(seq_along(ai), max(patch_ids, na.rm = TRUE),
+                      replace = TRUE, prob = ai)
+    terra::values(ranclumap) <- classes[patch_ids]
+  } else {
+    terra::values(ranclumap) <- sample(seq_along(ai), terra::ncell(ranclumap),
+                                     replace = TRUE, prob = ai)
+  }
 
   # Step D - Filling the map
   # helperfuction to choose values
