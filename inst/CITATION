@@ -1,21 +1,6 @@
 citHeader("To cite NLMR in publications use:")
 
-bibentry(
-  bibtype = "Manual",
-  title = "NLMR: Simulating Neutral Landscape Models",
-  author = personList(
-    person("Marco", "Sciaini", role = "aut", email = "marco.sciaini@posteo.net", comment = c(ORCID = "0000-0002-3042-5435")),
-    person("Matthias", "Fritsch", role = "aut", email = "matthias.fritsch@forst.uni-goettingen.de"),
-    person("Maximilian", "Hesselbarth", role = "aut", email = "mhk.hesselbarth@gmail.com"),
-    person("Craig", "Simpkins", role = "aut", email = "simpkinscraig063@gmail.com", comment = c(ORCID = "0000-0003-3212-1379")),
-    person("Cédric", "Scherer", role = "aut", email = "cedricphilippscherer@gmail.com", comment = c(ORCID = "0000-0003-0465-2543")),
-    person("Sebastian", "Hanß", role = "aut", comment = c(ORCID = "0000-0002-3990-4897")),
-    person("Jakub", "Nowosad", role = c("aut", "cre"), email = "nowosad.jakub@gmail.com", comment = c(ORCID = "0000-0002-1057-3721"))
-  ),
-  year = "2026",
-  note = paste0("R package version ", utils::packageVersion("NLMR")),
-  url = "https://docs.ropensci.org/NLMR/"
-)
+citation(auto = meta)
 
 bibentry(
   bibtype = "Article",
